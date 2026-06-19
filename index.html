@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PrepPilot AI Interview Practice</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #172026;
+      --muted: #5e6b73;
+      --line: #d8e1e7;
+      --paper: #f7fafb;
+      --panel: #ffffff;
+      --teal: #d63384;
+      --teal-dark: #a61e62;
+      --coral: #7c3aed;
+      --mint: #ffe4f0;
+      --yellow: #ffd166;
+      --shadow: 0 20px 60px rgba(23, 32, 38, 0.12);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: var(--paper);
+      color: var(--ink);
+      letter-spacing: 0;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      padding: 18px clamp(20px, 5vw, 72px);
+      background: rgba(247, 250, 251, 0.92);
+      border-bottom: 1px solid rgba(216, 225, 231, 0.72);
+      backdrop-filter: blur(18px);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 1.05rem;
+    }
+
+    .brand-mark {
+      display: grid;
+      place-items: center;
+      width: 36px;
+      height: 36px;
+      border-radius: 8px;
+      background: var(--teal);
+      color: white;
+      font-weight: 900;
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      color: var(--muted);
+      font-size: 0.95rem;
+      font-weight: 650;
+    }
+
+    .nav a:hover {
+      color: var(--ink);
+    }
+
+    .header-button,
+    .primary-button,
+    .secondary-button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      border: 0;
+      border-radius: 8px;
+      font: inherit;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .header-button,
+    .primary-button {
+      padding: 0 18px;
+      background: var(--teal);
+      color: white;
+      box-shadow: 0 10px 26px rgba(214, 51, 132, 0.24);
+    }
+
+    .primary-button:hover,
+    .header-button:hover {
+      background: var(--teal-dark);
+    }
+
+    .secondary-button {
+      padding: 0 18px;
+      background: white;
+      color: var(--ink);
+      border: 1px solid var(--line);
+    }
+
+    main {
+      overflow: hidden;
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(320px, 0.88fr);
+      gap: clamp(32px, 6vw, 80px);
+      align-items: center;
+      padding: clamp(56px, 8vw, 100px) clamp(20px, 5vw, 72px) 48px;
+      min-height: calc(100vh - 74px);
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      width: fit-content;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 18px;
+      padding: 8px 12px;
+      border-radius: 999px;
+      background: var(--mint);
+      color: var(--teal-dark);
+      font-size: 0.86rem;
+      font-weight: 800;
+    }
+
+    h1 {
+      max-width: 780px;
+      margin: 0;
+      font-size: clamp(2.55rem, 6vw, 5.9rem);
+      line-height: 0.96;
+      letter-spacing: 0;
+    }
+
+    .hero-copy {
+      max-width: 620px;
+      margin: 24px 0 32px;
+      color: var(--muted);
+      font-size: clamp(1.05rem, 2vw, 1.22rem);
+      line-height: 1.65;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 34px;
+    }
+
+    .trust-row {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      max-width: 640px;
+    }
+
+    .trust-item {
+      padding: 14px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.7);
+    }
+
+    .trust-item strong {
+      display: block;
+      margin-bottom: 3px;
+      font-size: 1.3rem;
+    }
+
+    .trust-item span {
+      color: var(--muted);
+      font-size: 0.88rem;
+      line-height: 1.35;
+    }
+
+    .practice-panel {
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--panel);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    .panel-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 18px;
+      border-bottom: 1px solid var(--line);
+      background: #fff0f6;
+    }
+
+    .window-dots {
+      display: flex;
+      gap: 7px;
+    }
+
+    .window-dots span {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--coral);
+    }
+
+    .window-dots span:nth-child(2) {
+      background: var(--yellow);
+    }
+
+    .window-dots span:nth-child(3) {
+      background: #3bb273;
+    }
+
+    .panel-status {
+      color: var(--teal-dark);
+      font-size: 0.86rem;
+      font-weight: 800;
+    }
+
+    .panel-body {
+      padding: clamp(22px, 4vw, 34px);
+    }
+
+    .field-label {
+      display: block;
+      margin-bottom: 10px;
+      color: var(--muted);
+      font-size: 0.88rem;
+      font-weight: 800;
+      text-transform: uppercase;
+    }
+
+    select,
+    input[type="number"] {
+      width: 100%;
+      min-height: 52px;
+      padding: 0 16px;
+      border: 1px solid #b8c7ce;
+      border-radius: 8px;
+      background: white;
+      color: var(--ink);
+      font: inherit;
+      font-weight: 750;
+    }
+
+    select {
+      cursor: pointer;
+    }
+
+    .field-group {
+      margin-top: 18px;
+    }
+
+    .question-box {
+      margin-top: 22px;
+      padding: 22px;
+      border-radius: 8px;
+      background: #172026;
+      color: white;
+    }
+
+    .question-box p {
+      margin: 0;
+      color: #cbd7dc;
+      line-height: 1.55;
+    }
+
+    .question-box strong {
+      display: block;
+      margin-bottom: 10px;
+      color: white;
+      font-size: 1.14rem;
+      line-height: 1.35;
+    }
+
+    .feedback-list {
+      display: grid;
+      gap: 12px;
+      margin: 20px 0 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .feedback-list li {
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+
+    .check {
+      flex: 0 0 auto;
+      display: grid;
+      place-items: center;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: var(--mint);
+      color: var(--teal-dark);
+      font-size: 0.86rem;
+      font-weight: 900;
+    }
+
+    .section {
+      padding: 70px clamp(20px, 5vw, 72px);
+    }
+
+    .section-heading {
+      max-width: 720px;
+      margin-bottom: 32px;
+    }
+
+    .section-heading h2 {
+      margin: 0 0 12px;
+      font-size: clamp(2rem, 4vw, 3.4rem);
+      line-height: 1;
+    }
+
+    .section-heading p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 1.05rem;
+      line-height: 1.65;
+    }
+
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .step {
+      padding: 24px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: white;
+    }
+
+    .step-number {
+      display: grid;
+      place-items: center;
+      width: 38px;
+      height: 38px;
+      margin-bottom: 22px;
+      border-radius: 8px;
+      background: var(--coral);
+      color: white;
+      font-weight: 900;
+    }
+
+    .step h3 {
+      margin: 0 0 10px;
+      font-size: 1.15rem;
+    }
+
+    .step p {
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.55;
+    }
+
+    .cta-band {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      margin: 0 clamp(20px, 5vw, 72px) 64px;
+      padding: clamp(26px, 5vw, 44px);
+      border-radius: 8px;
+      background: #172026;
+      color: white;
+    }
+
+    .cta-band h2 {
+      margin: 0 0 8px;
+      font-size: clamp(1.6rem, 3vw, 2.4rem);
+    }
+
+    .cta-band p {
+      margin: 0;
+      color: #cbd7dc;
+      line-height: 1.5;
+    }
+
+    .cta-band .primary-button {
+      flex: 0 0 auto;
+      background: var(--yellow);
+      color: #172026;
+      box-shadow: none;
+    }
+
+    @media (max-width: 880px) {
+      .nav {
+        display: none;
+      }
+
+      .hero {
+        grid-template-columns: 1fr;
+        min-height: auto;
+      }
+
+      .steps,
+      .trust-row {
+        grid-template-columns: 1fr;
+      }
+
+      .cta-band {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+    }
+
+    @media (max-width: 560px) {
+      .site-header {
+        padding: 14px 18px;
+      }
+
+      .brand span:last-child {
+        max-width: 160px;
+      }
+
+      .header-button {
+        min-height: 40px;
+        padding: 0 12px;
+        font-size: 0.9rem;
+      }
+
+      .hero,
+      .section {
+        padding-left: 18px;
+        padding-right: 18px;
+      }
+
+      .hero-actions {
+        display: grid;
+      }
+
+      .primary-button,
+      .secondary-button {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="#">
+      <span class="brand-mark">P</span>
+      <span>PrepPilot AI</span>
+    </a>
+    <nav class="nav" aria-label="Main navigation">
+      <a href="#practice">Practice</a>
+      <a href="#how-it-works">How it works</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="practice">
+      <div>
+        <span class="eyebrow">AI-guided interview practice for first-timers</span>
+        <h1>Walk into your next interview with a calmer plan.</h1>
+        <p class="hero-copy">
+          PrepPilot helps beginners rehearse realistic interview questions, organize stronger answers,
+          and get simple feedback before the real conversation starts.
+        </p>
+        <div class="hero-actions">
+          <a class="primary-button" href="#practice">Start practicing</a>
+          <a class="secondary-button" href="#how-it-works">See how it works</a>
+        </div>
+        <div class="trust-row" aria-label="Platform highlights">
+          <div class="trust-item">
+            <strong>5 min</strong>
+            <span>Quick daily drills that fit around applications.</span>
+          </div>
+          <div class="trust-item">
+            <strong>Plain</strong>
+            <span>Feedback written for beginners, not hiring experts.</span>
+          </div>
+          <div class="trust-item">
+            <strong>Role-fit</strong>
+            <span>Questions change based on the industry you choose.</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="practice-panel" aria-label="Interview practice demo">
+        <div class="panel-top">
+          <div class="window-dots" aria-hidden="true">
+            <span></span>
+            <span></span>
+            <span></span>
+          </div>
+          <span class="panel-status">Choose your track</span>
+        </div>
+        <div class="panel-body">
+          <label class="field-label" for="industry">Choose an industry</label>
+          <select id="industry" name="industry">
+            <option value="" selected disabled>Select an industry to begin</option>
+            <option value="general">General</option>
+            <option value="healthcare">Healthcare</option>
+            <option value="engineering">Engineering</option>
+            <option value="technology">Technology</option>
+            <option value="finance">Finance</option>
+            <option value="education">Education</option>
+            <option value="marketing">Marketing</option>
+            <option value="hospitality">Hospitality</option>
+          </select>
+
+          <div class="field-group">
+            <label class="field-label" for="years">Years of experience</label>
+            <input id="years" name="years" type="number" min="0" max="50" step="1" placeholder="Example: 2" />
+          </div>
+
+          <div class="field-group">
+            <button class="primary-button" id="start-practice" type="button">Go to practice room</button>
+          </div>
+
+          <div class="question-box" aria-live="polite">
+            <strong id="question-title">Your practice room opens next</strong>
+            <p id="question-text">Pick an industry, add your experience level, then enter a focused interview session with one question at a time.</p>
+          </div>
+
+          <ul class="feedback-list">
+            <li><span class="check">&check;</span><span id="tip-one">Answer in your own words in a guided text box.</span></li>
+            <li><span class="check">&check;</span><span id="tip-two">Get a beginner-friendly score out of ten.</span></li>
+            <li><span class="check">&check;</span><span id="tip-three">Choose whether you want another question after each score.</span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="how-it-works">
+      <div class="section-heading">
+        <h2>Practice that feels manageable from day one.</h2>
+        <p>
+          No complicated setup, no intimidating scoreboards. Pick a field, answer out loud,
+          and use friendly AI coaching to make your next response clearer.
+        </p>
+      </div>
+      <div class="steps">
+        <article class="step">
+          <span class="step-number">1</span>
+          <h3>Select your interview focus</h3>
+          <p>Choose an industry so the prompts match the kinds of conversations you are preparing for.</p>
+        </article>
+        <article class="step">
+          <span class="step-number">2</span>
+          <h3>Practice one answer</h3>
+          <p>Respond naturally, then tighten your answer with a simple structure and stronger examples.</p>
+        </article>
+        <article class="step">
+          <span class="step-number">3</span>
+          <h3>Build confidence slowly</h3>
+          <p>Repeat short sessions until common questions start to feel familiar instead of stressful.</p>
+        </article>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    const industry = document.querySelector("#industry");
+    const years = document.querySelector("#years");
+    const startPractice = document.querySelector("#start-practice");
+    const questionText = document.querySelector("#question-text");
+
+    startPractice.addEventListener("click", () => {
+      if (!industry.value) {
+        questionText.textContent = "Choose an industry first, then PrepPilot will open your practice room.";
+        industry.focus();
+        return;
+      }
+      const experience = Math.max(0, Number.parseInt(years.value, 10) || 0);
+      window.location.href = `practice.html?industry=${encodeURIComponent(industry.value)}&years=${encodeURIComponent(experience)}`;
+    });
+  </script>
+</body>
+</html>

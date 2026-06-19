@@ -1,0 +1,944 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PrepPilot Practice Room</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #172026;
+      --muted: #5e6b73;
+      --line: #d8e1e7;
+      --paper: #fff7fb;
+      --panel: #ffffff;
+      --pink: #d63384;
+      --pink-dark: #a61e62;
+      --pink-soft: #ffe4f0;
+      --violet: #7c3aed;
+      --yellow: #ffd166;
+      --green: #16835d;
+      --shadow: 0 20px 60px rgba(23, 32, 38, 0.12);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      min-height: 100vh;
+      margin: 0;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background:
+        linear-gradient(135deg, rgba(255, 228, 240, 0.94), rgba(255, 247, 251, 0.62) 45%, rgba(255, 209, 102, 0.28)),
+        var(--paper);
+      color: var(--ink);
+      letter-spacing: 0;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .site-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      padding: 18px clamp(20px, 5vw, 72px);
+      background: rgba(255, 247, 251, 0.9);
+      border-bottom: 1px solid rgba(216, 225, 231, 0.72);
+      backdrop-filter: blur(18px);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 850;
+    }
+
+    .brand-mark {
+      display: grid;
+      place-items: center;
+      width: 36px;
+      height: 36px;
+      border-radius: 8px;
+      background: var(--pink);
+      color: white;
+      font-weight: 900;
+    }
+
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 40px;
+      padding: 0 14px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: white;
+      color: var(--muted);
+      font-weight: 800;
+    }
+
+    main {
+      display: grid;
+      grid-template-columns: minmax(260px, 0.42fr) minmax(0, 1fr);
+      gap: clamp(24px, 5vw, 56px);
+      align-items: start;
+      padding: clamp(32px, 6vw, 72px) clamp(20px, 5vw, 72px);
+    }
+
+    .intro h1 {
+      margin: 12px 0 18px;
+      font-size: clamp(2.3rem, 5vw, 4.7rem);
+      line-height: 0.98;
+    }
+
+    .intro p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 1.05rem;
+      line-height: 1.65;
+    }
+
+    .pill {
+      display: inline-flex;
+      width: fit-content;
+      padding: 8px 12px;
+      border-radius: 999px;
+      background: white;
+      color: var(--pink-dark);
+      font-size: 0.86rem;
+      font-weight: 850;
+      border: 1px solid rgba(214, 51, 132, 0.2);
+    }
+
+    .mini-stats {
+      display: grid;
+      gap: 12px;
+      margin-top: 28px;
+    }
+
+    .doodle-card {
+      display: grid;
+      place-items: center;
+      min-height: 190px;
+      margin-top: 20px;
+      padding: 10px;
+    }
+
+    .doodle-card svg {
+      width: min(100%, 240px);
+      height: auto;
+      overflow: visible;
+    }
+
+    .doodle-line {
+      fill: none;
+      stroke: var(--pink);
+      stroke-width: 6;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .doodle-fill {
+      fill: var(--pink-soft);
+      stroke: var(--pink);
+      stroke-width: 5;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .doodle-accent {
+      fill: none;
+      stroke: var(--pink-dark);
+      stroke-width: 4;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .mini-stat {
+      padding: 16px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.72);
+    }
+
+    .mini-stat strong {
+      display: block;
+      margin-bottom: 3px;
+      font-size: 1.25rem;
+    }
+
+    .mini-stat span {
+      color: var(--muted);
+      font-size: 0.92rem;
+      line-height: 1.35;
+    }
+
+    .practice-card {
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--panel);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    .card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 18px clamp(18px, 4vw, 28px);
+      background: var(--pink-soft);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .card-top span {
+      color: var(--pink-dark);
+      font-size: 0.9rem;
+      font-weight: 850;
+    }
+
+    .progress {
+      display: inline-flex;
+      align-items: center;
+      min-height: 32px;
+      padding: 0 10px;
+      border-radius: 999px;
+      background: white;
+      color: var(--ink);
+      font-size: 0.86rem;
+      font-weight: 850;
+    }
+
+    .card-body {
+      padding: clamp(22px, 4vw, 34px);
+    }
+
+    .question-label {
+      display: block;
+      margin-bottom: 10px;
+      color: var(--muted);
+      font-size: 0.83rem;
+      font-weight: 850;
+      text-transform: uppercase;
+    }
+
+    .question {
+      margin: 0 0 20px;
+      font-size: clamp(1.35rem, 2.7vw, 2.15rem);
+      line-height: 1.18;
+    }
+
+    textarea {
+      width: 100%;
+      min-height: 180px;
+      resize: vertical;
+      padding: 16px;
+      border: 1px solid #b8c7ce;
+      border-radius: 8px;
+      color: var(--ink);
+      font: inherit;
+      line-height: 1.5;
+    }
+
+    textarea:focus {
+      outline: 3px solid rgba(214, 51, 132, 0.2);
+      border-color: var(--pink);
+    }
+
+    .experience-controls {
+      display: grid;
+      grid-template-columns: minmax(120px, 180px) auto;
+      gap: 12px;
+      align-items: end;
+      margin-bottom: 22px;
+      padding: 16px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: #fff7fb;
+    }
+
+    .experience-controls input {
+      width: 100%;
+      min-height: 46px;
+      padding: 0 12px;
+      border: 1px solid #b8c7ce;
+      border-radius: 8px;
+      color: var(--ink);
+      font: inherit;
+      font-weight: 800;
+    }
+
+    .button-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 16px;
+    }
+
+    button,
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 46px;
+      padding: 0 18px;
+      border-radius: 8px;
+      border: 0;
+      font: inherit;
+      font-weight: 850;
+      cursor: pointer;
+    }
+
+    .primary-button {
+      background: var(--pink);
+      color: white;
+      box-shadow: 0 10px 26px rgba(214, 51, 132, 0.24);
+    }
+
+    .primary-button:hover {
+      background: var(--pink-dark);
+    }
+
+    .secondary-button {
+      background: white;
+      color: var(--ink);
+      border: 1px solid var(--line);
+    }
+
+    .voice-status {
+      margin: 10px 0 0;
+      color: var(--muted);
+      font-size: 0.92rem;
+      line-height: 1.45;
+    }
+
+    .voice-status.is-listening {
+      color: var(--green);
+      font-weight: 800;
+    }
+
+    .score-panel {
+      display: none;
+      margin-top: 22px;
+      padding: 20px;
+      border: 1px solid rgba(214, 51, 132, 0.22);
+      border-radius: 8px;
+      background: #fff7fb;
+    }
+
+    .score-panel.is-visible {
+      display: block;
+    }
+
+    .score-line {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 12px;
+    }
+
+    .score {
+      color: var(--pink-dark);
+      font-size: clamp(2rem, 5vw, 3.4rem);
+      font-weight: 900;
+      line-height: 1;
+    }
+
+    .feedback {
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+
+    .prompt-next {
+      margin: 20px 0 0;
+      color: var(--ink);
+      font-weight: 850;
+    }
+
+    @media (max-width: 860px) {
+      main {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 560px) {
+      .site-header {
+        padding: 14px 18px;
+      }
+
+      main {
+        padding-left: 18px;
+        padding-right: 18px;
+      }
+
+      .button-row {
+        display: grid;
+      }
+
+      .experience-controls {
+        grid-template-columns: 1fr;
+      }
+
+      button,
+      .button {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="index.html">
+      <span class="brand-mark">P</span>
+      <span>PrepPilot AI</span>
+    </a>
+    <a class="back-link" href="index.html#practice">Change industry</a>
+  </header>
+
+  <main>
+    <section class="intro">
+      <span class="pill" id="industry-pill">Practice room</span>
+      <h1 id="page-title">Interview practice</h1>
+      <p>
+        Answer one question at a time. PrepPilot scores your response using beginner-friendly signals:
+        detail, structure, relevance, and reflection.
+      </p>
+      <div class="mini-stats" aria-label="Practice tips">
+        <div class="mini-stat">
+          <strong id="level-label">Level</strong>
+          <span id="level-summary">Your questions will adjust to your experience.</span>
+        </div>
+        <div class="mini-stat">
+          <strong>Score</strong>
+          <span>A quick guide, not a final judgment. Improve one thing each round.</span>
+        </div>
+      </div>
+      <div class="doodle-card" id="industry-doodle" aria-label="Industry doodle"></div>
+    </section>
+
+    <section class="practice-card" aria-label="Interview question">
+      <div class="card-top">
+        <span>Question in progress</span>
+        <div class="progress" id="progress-label">Question 1</div>
+      </div>
+      <div class="card-body">
+        <div class="experience-controls">
+          <div>
+            <label class="question-label" for="years">Years of experience</label>
+            <input id="years" type="number" min="0" max="50" step="1" />
+          </div>
+          <button class="secondary-button" id="update-level-button" type="button">Update level</button>
+        </div>
+        <span class="question-label" id="question-type">Behavioral question</span>
+        <h2 class="question" id="question-text">Loading your question...</h2>
+        <label class="question-label" for="answer">Your answer</label>
+        <textarea id="answer" placeholder="Type your answer here. A few specific sentences are enough to start."></textarea>
+        <div class="button-row">
+          <button class="secondary-button" id="voice-button" type="button">Start voice to text</button>
+          <button class="primary-button" id="score-button" type="button">Score my answer</button>
+          <button class="secondary-button" id="reset-button" type="button">Clear answer</button>
+        </div>
+        <p class="voice-status" id="voice-status">Voice input works in browsers that support speech recognition.</p>
+
+        <div class="score-panel" id="score-panel" aria-live="polite">
+          <div class="score-line">
+            <strong>Your score</strong>
+            <span class="score" id="score">0/10</span>
+          </div>
+          <p class="feedback" id="feedback">Your feedback will appear here.</p>
+          <p class="prompt-next">Would you like another question?</p>
+          <div class="button-row">
+            <button class="primary-button" id="next-button" type="button">Yes, give me another</button>
+            <a class="button secondary-button" href="index.html#practice">No, I am done</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const questionBank = {
+      general: {
+        beginner: [
+          "Tell me about yourself and why this role interests you.",
+          "What are your greatest strengths?",
+          "What is one weakness you are working to improve?",
+          "Tell me about a mistake you made and what you learned from it.",
+          "Why should we consider you for this position?"
+        ],
+        intermediate: [
+          "Tell me about a time you handled a difficult situation at work or school.",
+          "Describe a time you received constructive feedback and used it well.",
+          "Tell me about a time you had to manage multiple priorities.",
+          "What accomplishment are you most proud of, and why?",
+          "Describe a time you worked with someone whose style was different from yours."
+        ],
+        advanced: [
+          "Tell me about a time you influenced a decision without having formal authority.",
+          "Describe a failure or setback that changed how you lead or work.",
+          "How do you handle ambiguity when there is no clear right answer?",
+          "Tell me about a time you had to make a hard tradeoff.",
+          "Where do you want to grow next, and how does this role fit that plan?"
+        ]
+      },
+      healthcare: {
+        beginner: [
+          "Describe a moment when you needed to communicate clearly with a patient, family member, or teammate under pressure.",
+          "Tell me about a time you had to follow an important process carefully.",
+          "How would you handle a worried patient or customer who needs reassurance?",
+          "Tell me about a time you worked with a team to help someone.",
+          "How do you stay organized when tasks must be completed accurately?"
+        ],
+        intermediate: [
+          "Tell me about a time you handled competing patient, customer, or team priorities.",
+          "Describe a situation where you used feedback to improve care, service, or workflow.",
+          "How have you handled a communication breakdown in a clinical or support setting?",
+          "Tell me about a time you had to protect privacy while still being helpful.",
+          "Describe a process improvement you contributed to in a healthcare environment."
+        ],
+        advanced: [
+          "How have you led a team through a high-pressure healthcare situation?",
+          "Tell me about a time you improved quality, safety, or patient experience at scale.",
+          "How do you coach less experienced teammates while maintaining daily responsibilities?",
+          "Describe a decision where you had to balance policy, empathy, and operational constraints.",
+          "How would you handle resistance when introducing a new care or documentation process?"
+        ]
+      },
+      engineering: {
+        beginner: [
+          "Tell me about a time you solved a technical problem with limited information.",
+          "Describe a project where you had to balance quality, time, and practical constraints.",
+          "How do you explain a complex engineering decision to someone without your technical background?",
+          "Tell me about a time you learned a design tool, calculation method, or technical standard.",
+          "How do you check your work before sharing it with a team?"
+        ],
+        intermediate: [
+          "Describe a time you found a design tradeoff and recommended a practical path forward.",
+          "Tell me about a project where requirements changed after work had already started.",
+          "How have you handled disagreement with another engineer about a technical approach?",
+          "Describe a time you used testing, data, or analysis to validate a decision.",
+          "How do you manage risk when a project has tight deadlines?"
+        ],
+        advanced: [
+          "Tell me about a time you led a technical decision with long-term consequences.",
+          "How do you mentor junior engineers while keeping delivery moving?",
+          "Describe a time you improved an engineering process across a team or organization.",
+          "How would you respond if leadership wanted a direction you believed created safety, cost, or reliability risk?",
+          "Tell me about a complex failure you investigated and what changed afterward."
+        ]
+      },
+      technology: {
+        beginner: [
+          "Tell me about a time you had to learn a new tool or technical concept quickly.",
+          "Describe a bug, support issue, or confusing problem you helped investigate.",
+          "How do you decide what to do first when several technical tasks feel urgent?",
+          "Tell me about a time you asked for help and used the answer well.",
+          "How would you explain a technical issue to a non-technical customer or teammate?"
+        ],
+        intermediate: [
+          "Tell me about a time you improved a workflow, script, feature, or support process.",
+          "Describe how you debugged an issue that did not have an obvious cause.",
+          "How have you handled technical debt while still meeting a deadline?",
+          "Tell me about a time you collaborated across product, design, support, or engineering.",
+          "How do you evaluate whether a technical solution is good enough to ship?"
+        ],
+        advanced: [
+          "Tell me about a time you influenced technical direction without direct authority.",
+          "How do you make architecture decisions when speed, reliability, and cost compete?",
+          "Describe a production incident or major issue you helped lead through resolution.",
+          "How do you mentor others while raising engineering quality?",
+          "Tell me about a time you changed a team's technical practice and how you earned buy-in."
+        ]
+      },
+      finance: {
+        beginner: [
+          "Tell me about a time you noticed a detail that helped prevent an error or improve a decision.",
+          "Describe how you would explain a financial concept to someone new to it.",
+          "How do you stay organized when accuracy matters?",
+          "Tell me about a time you handled confidential or sensitive information.",
+          "How would you respond if you found a small discrepancy in a report?"
+        ],
+        intermediate: [
+          "Tell me about a time you used data to make a recommendation.",
+          "Describe a month-end, reporting, budgeting, or analysis task you helped improve.",
+          "How do you prioritize when several stakeholders need financial information quickly?",
+          "Tell me about a time you caught an issue before it became a larger problem.",
+          "How do you communicate financial risk to someone outside the finance team?"
+        ],
+        advanced: [
+          "Describe a financial decision where you balanced risk, growth, and operational reality.",
+          "Tell me about a time your analysis changed a strategic decision.",
+          "How do you build trust with leaders who need financial guidance?",
+          "Describe how you would improve controls without slowing the business too much.",
+          "Tell me about a time you led a complex forecast, audit, or planning process."
+        ]
+      },
+      education: {
+        beginner: [
+          "Share an example of how you helped someone understand a difficult idea.",
+          "Tell me about a time you adapted your communication style for a learner.",
+          "How would you handle a student or teammate who feels discouraged?",
+          "Describe a time you prepared carefully for a lesson, workshop, or presentation.",
+          "How do you know when someone has truly understood what you explained?"
+        ],
+        intermediate: [
+          "Tell me about a time you changed your approach because learners needed something different.",
+          "Describe how you handled a challenging classroom, coaching, or training moment.",
+          "How have you used feedback or assessment results to improve learning?",
+          "Tell me about a time you collaborated with families, peers, or administrators.",
+          "How do you support different skill levels in the same group?"
+        ],
+        advanced: [
+          "Tell me about a time you led curriculum, training, or program improvement.",
+          "How do you coach other educators or trainers while respecting their style?",
+          "Describe how you would address a persistent performance gap in a learning program.",
+          "Tell me about a time you used data and empathy to make an education decision.",
+          "How do you handle resistance when changing a teaching or training approach?"
+        ]
+      },
+      marketing: {
+        beginner: [
+          "Tell me about a campaign, project, or idea where you had to understand an audience before taking action.",
+          "Describe a time you used feedback to improve a message or design.",
+          "How would you explain a creative idea to a skeptical stakeholder?",
+          "Tell me about a piece of content, event, or post you helped create.",
+          "How do you decide whether a message is clear?"
+        ],
+        intermediate: [
+          "Tell me about a time you used campaign data to make a better decision.",
+          "Describe how you balanced creativity with brand, budget, or timeline constraints.",
+          "How have you handled a campaign that did not perform as expected?",
+          "Tell me about a time you worked with sales, product, design, or leadership on a marketing goal.",
+          "How do you prioritize channels when you cannot do everything?"
+        ],
+        advanced: [
+          "Tell me about a marketing strategy you shaped from insight to execution.",
+          "How do you align brand building with measurable pipeline or revenue goals?",
+          "Describe a time you changed stakeholder thinking using customer or market insight.",
+          "How do you mentor marketers while protecting creative quality and business outcomes?",
+          "Tell me about a time you repositioned a message, segment, or offer based on evidence."
+        ]
+      },
+      hospitality: {
+        beginner: [
+          "Describe a time you handled a guest, customer, or client concern with professionalism.",
+          "Tell me about a moment when you had to stay calm during a busy shift or stressful situation.",
+          "How would you turn a poor customer experience into a better one?",
+          "Tell me about a time you helped a teammate during a rush.",
+          "How do you make a guest feel welcome quickly?"
+        ],
+        intermediate: [
+          "Tell me about a time you handled several guest needs at once.",
+          "Describe how you resolved a service issue without escalating it immediately.",
+          "How have you used guest feedback to improve service?",
+          "Tell me about a time you trained or supported a newer teammate.",
+          "How do you keep service consistent when the environment is busy?"
+        ],
+        advanced: [
+          "Tell me about a time you led a team through a difficult service period.",
+          "How do you balance guest satisfaction, policy, and business needs?",
+          "Describe a service process you improved and how you measured success.",
+          "How would you handle a recurring guest complaint across a team or location?",
+          "Tell me about a time you built trust with a difficult client, guest, or stakeholder."
+        ]
+      }
+    };
+
+    const industryNames = {
+      general: "General",
+      healthcare: "Healthcare",
+      engineering: "Engineering",
+      technology: "Technology",
+      finance: "Finance",
+      education: "Education",
+      marketing: "Marketing",
+      hospitality: "Hospitality"
+    };
+
+    const industryDoodles = {
+      general: `
+        <svg viewBox="0 0 260 190" role="img" aria-label="Pink chat doodle">
+          <path class="doodle-fill" d="M54 58h152c12 0 22 10 22 22v46c0 12-10 22-22 22h-80l-38 26v-26H54c-12 0-22-10-22-22V80c0-12 10-22 22-22z" />
+          <path class="doodle-accent" d="M74 92h92M74 118h62" />
+          <circle class="doodle-line" cx="184" cy="105" r="10" />
+          <path class="doodle-line" d="M194 115l18 18" />
+        </svg>
+      `,
+      healthcare: `
+        <svg viewBox="0 0 260 190" role="img" aria-label="Pink stethoscope doodle">
+          <path class="doodle-line" d="M76 38v48c0 28 21 50 48 50s48-22 48-50V38" />
+          <path class="doodle-line" d="M58 38h36M154 38h36" />
+          <circle class="doodle-fill" cx="190" cy="134" r="24" />
+          <path class="doodle-accent" d="M190 158c0 18-15 30-34 30s-34-13-34-32v-20" />
+          <path class="doodle-line" d="M122 136c-17 0-31-14-31-31" />
+        </svg>
+      `,
+      engineering: `
+        <svg viewBox="0 0 260 190" role="img" aria-label="Pink gear doodle">
+          <circle class="doodle-fill" cx="130" cy="96" r="42" />
+          <circle class="doodle-accent" cx="130" cy="96" r="15" />
+          <path class="doodle-line" d="M130 28v24M130 140v24M62 96h24M174 96h24M82 48l17 17M161 127l17 17M178 48l-17 17M99 127l-17 17" />
+          <path class="doodle-accent" d="M42 156c28 12 54 12 80 0s54-12 86 2" />
+        </svg>
+      `,
+      technology: `
+        <svg viewBox="0 0 260 190" role="img" aria-label="Pink laptop doodle">
+          <rect class="doodle-fill" x="54" y="42" width="152" height="96" rx="10" />
+          <path class="doodle-line" d="M34 154h192l-18 20H52z" />
+          <path class="doodle-accent" d="M92 88h30M92 110h76M141 88h28" />
+          <path class="doodle-line" d="M112 70l-16 16 16 16M148 70l16 16-16 16" />
+        </svg>
+      `,
+      finance: `
+        <svg viewBox="0 0 260 190" role="img" aria-label="Pink finance chart doodle">
+          <path class="doodle-line" d="M48 150V42M48 150h170" />
+          <rect class="doodle-fill" x="76" y="108" width="24" height="42" rx="5" />
+          <rect class="doodle-fill" x="118" y="78" width="24" height="72" rx="5" />
+          <rect class="doodle-fill" x="160" y="54" width="24" height="96" rx="5" />
+          <path class="doodle-accent" d="M72 82c24 10 43 2 58-15s34-23 58-10" />
+          <path class="doodle-line" d="M184 57l-5-20 22 8" />
+        </svg>
+      `,
+      education: `
+        <svg viewBox="0 0 260 190" role="img" aria-label="Pink book doodle">
+          <path class="doodle-fill" d="M48 54c36-12 62-4 82 14 20-18 46-26 82-14v106c-36-12-62-4-82 14-20-18-46-26-82-14z" />
+          <path class="doodle-line" d="M130 68v106" />
+          <path class="doodle-accent" d="M72 86h36M72 110h34M152 86h36M152 110h28" />
+          <path class="doodle-line" d="M104 38l26-18 26 18" />
+        </svg>
+      `,
+      marketing: `
+        <svg viewBox="0 0 260 190" role="img" aria-label="Pink megaphone doodle">
+          <path class="doodle-fill" d="M66 106h36l78 34V50l-78 34H66z" />
+          <path class="doodle-line" d="M78 108l18 52h30l-22-54" />
+          <path class="doodle-accent" d="M198 66l26-18M204 96h34M198 126l26 18" />
+          <path class="doodle-line" d="M52 84v22" />
+        </svg>
+      `,
+      hospitality: `
+        <svg viewBox="0 0 260 190" role="img" aria-label="Pink service bell doodle">
+          <path class="doodle-line" d="M42 154h176" />
+          <path class="doodle-fill" d="M72 140c4-42 28-70 58-70s54 28 58 70z" />
+          <path class="doodle-line" d="M130 70V48M108 48h44" />
+          <circle class="doodle-fill" cx="130" cy="42" r="12" />
+          <path class="doodle-accent" d="M94 116c6-14 18-24 34-28" />
+        </svg>
+      `
+    };
+
+    const params = new URLSearchParams(window.location.search);
+    const industry = questionBank[params.get("industry")] ? params.get("industry") : "technology";
+    let yearsOfExperience = Math.max(0, Number.parseInt(params.get("years"), 10) || 0);
+    let level = getExperienceLevel(yearsOfExperience);
+    let questions = questionBank[industry][level];
+    let questionIndex = 0;
+
+    const industryPill = document.querySelector("#industry-pill");
+    const pageTitle = document.querySelector("#page-title");
+    const progressLabel = document.querySelector("#progress-label");
+    const questionType = document.querySelector("#question-type");
+    const questionText = document.querySelector("#question-text");
+    const industryDoodle = document.querySelector("#industry-doodle");
+    const yearsInput = document.querySelector("#years");
+    const updateLevelButton = document.querySelector("#update-level-button");
+    const levelLabel = document.querySelector("#level-label");
+    const levelSummary = document.querySelector("#level-summary");
+    const answer = document.querySelector("#answer");
+    const voiceButton = document.querySelector("#voice-button");
+    const voiceStatus = document.querySelector("#voice-status");
+    const scoreButton = document.querySelector("#score-button");
+    const resetButton = document.querySelector("#reset-button");
+    const nextButton = document.querySelector("#next-button");
+    const scorePanel = document.querySelector("#score-panel");
+    const score = document.querySelector("#score");
+    const feedback = document.querySelector("#feedback");
+
+    function getExperienceLevel(years) {
+      if (years >= 7) {
+        return "advanced";
+      }
+      if (years >= 3) {
+        return "intermediate";
+      }
+      return "beginner";
+    }
+
+    function getLevelSummary(currentLevel, years) {
+      const yearText = years === 1 ? "1 year" : `${years} years`;
+      const summaries = {
+        beginner: `Beginner track based on ${yearText} of experience. Expect fundamentals, communication, and practical examples.`,
+        intermediate: `Intermediate track based on ${yearText} of experience. Expect ownership, tradeoffs, and collaboration questions.`,
+        advanced: `Advanced track based on ${yearText} of experience. Expect leadership, strategy, mentoring, and risk questions.`
+      };
+      return summaries[currentLevel];
+    }
+
+    function showQuestion() {
+      const displayName = industryNames[industry];
+      industryPill.textContent = `${displayName} interview practice`;
+      pageTitle.textContent = `${displayName} practice room`;
+      industryDoodle.innerHTML = industryDoodles[industry];
+      progressLabel.textContent = `Question ${questionIndex + 1} of ${questions.length}`;
+      questionType.textContent = `${level.charAt(0).toUpperCase() + level.slice(1)} ${questionIndex % 2 === 0 ? "behavioral" : "scenario"} question`;
+      questionText.textContent = questions[questionIndex];
+      yearsInput.value = yearsOfExperience;
+      levelLabel.textContent = `${level.charAt(0).toUpperCase() + level.slice(1)} level`;
+      levelSummary.textContent = getLevelSummary(level, yearsOfExperience);
+      answer.value = "";
+      scorePanel.classList.remove("is-visible");
+      answer.focus();
+    }
+
+    function updateExperienceLevel() {
+      yearsOfExperience = Math.max(0, Number.parseInt(yearsInput.value, 10) || 0);
+      level = getExperienceLevel(yearsOfExperience);
+      questions = questionBank[industry][level];
+      questionIndex = 0;
+      showQuestion();
+    }
+
+    function evaluateAnswer(text) {
+      const cleanText = text.trim();
+      const words = cleanText.split(/\s+/).filter(Boolean);
+      const lower = cleanText.toLowerCase();
+      let points = 0;
+      const feedbackNotes = [];
+
+      if (words.length >= 35) {
+        points += 2;
+      } else if (words.length >= 18) {
+        points += 1;
+        feedbackNotes.push("Add a little more detail so the interviewer can see your thinking.");
+      } else {
+        feedbackNotes.push("Start with a fuller answer: what happened, what you did, and what changed.");
+      }
+
+      if (/(when|while|during|project|team|customer|patient|student|client|manager)/.test(lower)) {
+        points += 2;
+      } else {
+        feedbackNotes.push("Ground the answer in a real situation or realistic example.");
+      }
+
+      if (/(i|my|we|our)\s+(created|built|helped|led|checked|explained|solved|improved|organized|learned|handled|communicated)/.test(lower)) {
+        points += 2;
+      } else {
+        feedbackNotes.push("Make your personal action clearer: say what you specifically did.");
+      }
+
+      if (/(result|because|so that|improved|reduced|increased|resolved|finished|learned|outcome)/.test(lower)) {
+        points += 2;
+      } else {
+        feedbackNotes.push("Include the result or lesson so the answer has a strong finish.");
+      }
+
+      if (/(next time|learned|reflect|feedback|better|improve)/.test(lower)) {
+        points += 1;
+      }
+
+      if (/[0-9%]/.test(cleanText) || /(specific|example|deadline|weekly|daily|first|then|after)/.test(lower)) {
+        points += 1;
+      }
+
+      if (feedbackNotes.length === 0) {
+        feedbackNotes.push("Strong answer. You gave useful context, clear action, and a result. For an even better response, keep it concise when speaking out loud.");
+      }
+
+      return {
+        points: Math.min(10, Math.max(1, points)),
+        notes: feedbackNotes
+      };
+    }
+
+    const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+    let recognition;
+    let isListening = false;
+    let speechBaseAnswer = "";
+
+    if (SpeechRecognition) {
+      recognition = new SpeechRecognition();
+      recognition.continuous = true;
+      recognition.interimResults = true;
+      recognition.lang = "en-US";
+
+      recognition.addEventListener("result", (event) => {
+        let transcript = "";
+        for (let index = 0; index < event.results.length; index += 1) {
+          transcript += event.results[index][0].transcript;
+        }
+        const spacer = speechBaseAnswer.length > 0 && transcript.trim().length > 0 ? " " : "";
+        answer.value = `${speechBaseAnswer}${spacer}${transcript.trim()}`.trim();
+      });
+
+      recognition.addEventListener("end", () => {
+        isListening = false;
+        voiceButton.textContent = "Start voice to text";
+        voiceStatus.textContent = "Voice input is paused. Start it again if you want to keep speaking.";
+        voiceStatus.classList.remove("is-listening");
+      });
+    } else {
+      voiceButton.disabled = true;
+      voiceButton.textContent = "Voice not supported";
+      voiceStatus.textContent = "Voice input is not supported in this browser. You can still type your answer.";
+    }
+
+    updateLevelButton.addEventListener("click", updateExperienceLevel);
+
+    voiceButton.addEventListener("click", () => {
+      if (!recognition) {
+        return;
+      }
+
+      if (isListening) {
+        recognition.stop();
+        return;
+      }
+
+      isListening = true;
+      speechBaseAnswer = answer.value.trim();
+      scorePanel.classList.remove("is-visible");
+      voiceButton.textContent = "Stop voice to text";
+      voiceStatus.textContent = "Listening... speak your answer, then stop voice to text before scoring.";
+      voiceStatus.classList.add("is-listening");
+      try {
+        recognition.start();
+      } catch (error) {
+        isListening = false;
+        voiceButton.textContent = "Start voice to text";
+        voiceStatus.textContent = "Voice input could not start. Check your browser microphone permission or type your answer.";
+        voiceStatus.classList.remove("is-listening");
+      }
+    });
+
+    scoreButton.addEventListener("click", () => {
+      const result = evaluateAnswer(answer.value);
+      score.textContent = `${result.points}/10`;
+      feedback.textContent = result.notes.join(" ");
+      scorePanel.classList.add("is-visible");
+    });
+
+    resetButton.addEventListener("click", () => {
+      answer.value = "";
+      scorePanel.classList.remove("is-visible");
+      if (recognition && isListening) {
+        recognition.stop();
+      }
+      answer.focus();
+    });
+
+    nextButton.addEventListener("click", () => {
+      questionIndex = (questionIndex + 1) % questions.length;
+      showQuestion();
+    });
+
+    showQuestion();
+  </script>
+</body>
+</html>
